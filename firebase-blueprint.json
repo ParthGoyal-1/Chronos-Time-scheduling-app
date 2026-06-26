@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Productivity profile and configuration for a user",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "A scheduled commitment, deadline, or milestone",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "deadline": { "type": "string" },
+        "duration": { "type": "number" },
+        "complexity": { "type": "string" },
+        "energyCost": { "type": "string" },
+        "category": { "type": "string" },
+        "isCompleted": { "type": "boolean" },
+        "riskScore": { "type": "number" },
+        "riskReason": { "type": "string" },
+        "mitigationStrategy": { "type": "string" },
+        "calculatedPriorityScore": { "type": "number" },
+        "realityCheckScore": { "type": "number" },
+        "realityCheckWarning": { "type": "string" },
+        "energySchedulingPreference": { "type": "string" },
+        "subtasks": { "type": "array" },
+        "reminders": { "type": "array" }
+      },
+      "required": ["id", "title", "deadline", "isCompleted"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "A dynamic alert or reminder chime log",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "taskId": { "type": "string" },
+        "taskTitle": { "type": "string" },
+        "type": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "read": { "type": "boolean" }
+      },
+      "required": ["id", "type", "message", "timestamp", "read"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "The top-level user metadata and credentials document"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "The user's individual task commitments and schedulers"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "Persistent dynamic alerts history and notification logs"
+    }
+  }
+}

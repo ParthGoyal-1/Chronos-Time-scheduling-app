@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;850&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-neutral-50: var(--color-text-heading);
+  --color-neutral-100: var(--color-text-body);
+  --color-neutral-200: var(--color-text-body-bright);
+  --color-neutral-250: var(--color-text-body-bright);
+  --color-neutral-300: var(--color-text-body-muted);
+  --color-neutral-350: var(--color-text-body-muted);
+  --color-neutral-355: var(--color-text-body-muted);
+  --color-neutral-400: var(--color-text-muted);
+  --color-neutral-450: var(--color-text-dim);
+  --color-neutral-500: var(--color-text-faint);
+  --color-neutral-505: var(--color-text-muted);
+  --color-neutral-550: var(--color-text-dim);
+  
+  --color-neutral-950: var(--color-bg-base);
+  --color-neutral-900: var(--color-bg-surface);
+  --color-neutral-850: var(--color-bg-surface-elevated);
+  --color-neutral-800: var(--color-border-main);
+  --color-neutral-700: var(--color-border-subtle);
+
+  --color-amber-500: var(--color-accent);
+  --color-amber-600: var(--color-accent-dark);
+  
+  --font-sans: var(--font-sans-theme), "Plus Jakarta Sans", sans-serif;
+  --font-mono: var(--font-mono-theme), "JetBrains Mono", monospace;
+}
+
+/* 
+  Cozy Editorial Fusion (One Final Premium Theme)
+  - Dark Mode: Soothing warmth matte clay charcoal with Champagne/Sand accent notes
+  - Light Mode: Soothing warm chamomile paper / matte wheat with Editorial Gold and clay wood text
+*/
+:root {
+  --font-sans-theme: "Plus Jakarta Sans";
+  --font-mono-theme: "Lora";
+  
+  /* Cozy clay charcoal - optimized high-contrast dark palette */
+  --color-bg-base: #1f2022;              
+  --color-bg-surface: #27282b;           
+  --color-bg-surface-elevated: #2e3034;  
+  --color-border-main: #3e4147;          
+  --color-border-subtle: #2d2e32;        
+  --color-text-heading: #faf6ee;         /* High-contrast beautiful warm ivory */
+  --color-text-body: #e5e2d9;            /* Readable light off-white */
+  --color-text-body-bright: #ea933f;     /* High-glow gold/amber highlight */
+  --color-text-body-muted: #bdae9c;      /* Bolder soft golden sand microcopy (replaces dull gray) */
+  --color-text-muted: #a69888;           /* Clear readable body metadata label (replaces fade-gray) */
+  --color-text-dim: #8b7d6e;             /* Readably clear dim text */
+  --color-text-faint: #4e4840;           
+  --color-accent: #f2c78f;               /* Sunny warm wheat accent */
+  --color-accent-dark: #dca763;          
+}
+
+[data-theme-mode="light"] {
+  --font-sans-theme: "Plus Jakarta Sans";
+  --font-mono-theme: "Lora";
+
+  /* Soothing warm paper / matte wheat - optimized high contrast light palette */
+  --color-bg-base: #f4efe6;              
+  --color-bg-surface: #fdfbf7;           
+  --color-bg-surface-elevated: #eae2d1;  
+  --color-border-main: #bcae95;          
+  --color-border-subtle: #dbd2be;        
+  --color-text-heading: #1e1302;         /* Deep rich dark roast walnut coffee ink (high contrast) */
+  --color-text-body: #322514;            /* Rich dark charcoal-oak body text */
+  --color-text-body-bright: #aa4700;     /* Deep terracotta amber solar tag */
+  --color-text-body-muted: #544531;      /* Very strong, readable warm cocoa microcopy (no longer pale) */
+  --color-text-muted: #64543e;           /* Solid coffee-wood descriptions and lists */
+  --color-text-dim: #837158;             /* Readably dark dim info indices */
+  --color-text-faint: #b4a387;           
+  --color-accent: #bd4c03;               /* Solid solar crimson-orange focus tag */
+  --color-accent-dark: #823402;          
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-neutral-950);
+  color: var(--color-neutral-100);
+  transition: background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
+              color 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
+              border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
